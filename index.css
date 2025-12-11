@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(240 30% 6%); /* Deep dark blue/black */
+  --color-foreground: hsl(0 0% 98%);
+
+  --color-card: hsl(240 25% 10% / 0.4); /* More transparent for glass effect */
+  --color-card-foreground: hsl(0 0% 98%);
+
+  --color-popover: hsl(240 25% 10%);
+  --color-popover-foreground: hsl(0 0% 98%);
+
+  --color-primary: hsl(265 89% 66%); /* Neon Purple */
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(190 90% 50%); /* Cyan */
+  --color-secondary-foreground: hsl(240 30% 6%);
+
+  --color-muted: hsl(240 20% 15%);
+  --color-muted-foreground: hsl(240 5% 65%);
+
+  --color-accent: hsl(320 80% 60%); /* Hot Pink */
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  --color-destructive: hsl(0 62% 30%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+
+  --color-border: hsl(240 20% 20%);
+  --color-input: hsl(240 20% 20%);
+  --color-ring: hsl(265 89% 66%);
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --radius-sm: 0.3rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.8rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.2), transparent 40%), 
+      radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.2), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.15), transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+  
+  .glass-card {
+    @apply bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-md border border-white/10 shadow-xl transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary animate-gradient-x;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_30px_-5px_var(--color-primary)] hover:border-primary/50;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--color-background), var(--color-background)) padding-box,
+                linear-gradient(45deg, var(--color-primary), var(--color-secondary)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 3s ease infinite;
+}
